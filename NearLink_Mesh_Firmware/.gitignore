@@ -1,0 +1,25 @@
+# 固件产物（本地 build 生成）
+output/
+*.fwpkg
+*.bin
+
+# Android 构建产物
+*.apk
+*.aab
+app/toolchain/
+app/MeshGatewayApp/.gradle/
+app/MeshGatewayApp/app/build/
+app/MeshGatewayApp/local.properties
+app/MeshGatewayApp/.idea/
+*.iml
+
+# PC 客户端构建
+pc/MeshMaxDesktop/build/
+pc/MeshMaxDesktop/node_modules/
+pc/MeshMaxDesktop/dist/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+*.swp
+*~

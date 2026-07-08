@@ -1,0 +1,13 @@
+# 示例：在 menuconfig 中启用 4 寸 TEST mesh（勿手工改生成后的 ws63_liteos_app.config）
+#
+# Application
+#   [*] Enable AIoTComm.
+#   SLE Mesh firmware variant → TEST mesh — 4" 400×600 (AIoTComm/test)
+#   TEST: mesh 4-inch EPD
+#     [*] mesh role: EPD Receiver (或 Gateway / Relay)
+#
+# 命令行等效：
+#   python3 build.py ws63-liteos-app \
+#     -def=CONFIG_AIOTCOMM_MESH_TEST_4IN=y \
+#     -def=CONFIG_TEST_MESH_EPD_NODE_ENABLE=y \
+#     -def=CONFIG_CH2_EPD_HUG_ENABLE=n

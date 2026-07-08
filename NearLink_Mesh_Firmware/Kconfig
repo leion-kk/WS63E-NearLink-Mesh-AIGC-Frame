@@ -1,0 +1,103 @@
+comment "[x] MAX: unified mesh (AIoTComm/max_f/max)"
+    depends on MAX_MESH_GATEWAY_ENABLE || MAX_MESH_GATEWAY_4IN_ENABLE || MAX_MESH_RELAY_ENABLE || MAX_MESH_EPD_NODE_4IN_ENABLE || MAX_MESH_EPD_7IN3_ENABLE
+comment "[ ] MAX: unified mesh (AIoTComm/max_f/max)"
+    depends on !(MAX_MESH_GATEWAY_ENABLE || MAX_MESH_GATEWAY_4IN_ENABLE || MAX_MESH_RELAY_ENABLE || MAX_MESH_EPD_NODE_4IN_ENABLE || MAX_MESH_EPD_7IN3_ENABLE)
+menu "MAX: unified mesh (4\" + 7.3\")"
+    depends on AIOTCOMM_ENABLE
+    depends on AIOTCOMM_MESH_MAX
+
+config MAX_MESH_ENABLE
+    bool
+    default y if (MAX_MESH_GATEWAY_ENABLE || MAX_MESH_GATEWAY_4IN_ENABLE || MAX_MESH_RELAY_ENABLE || MAX_MESH_EPD_NODE_4IN_ENABLE || MAX_MESH_EPD_7IN3_ENABLE)
+    help
+        SLE Mesh aligned with NearLink-Mesh-ePaper reference.
+        Panel type (4" or 7.3") is fixed at flash time.
+
+config MAX_MESH_GATEWAY_ENABLE
+    bool
+    prompt "mesh role: Gateway (BLE ingress + SLE forward, no on-board EPD)."
+    default n
+    select MAX_MESH_ENABLE
+    select SAMPLE_SUPPORT_SLE_MESH_NETWORKING
+    select SAMPLE_SUPPORT_SLE_MESH
+    help
+        BLE 收图缓存后通过 SLE Mesh 流控转发到 EPD 节点。
+        兼容 4″ 节点 (0x0003) 与 7.3″ 节点 (0x0004)。本机无墨水屏，Mesh 地址 0x0001。
+
+config MAX_MESH_GATEWAY_4IN_ENABLE
+    bool
+    prompt "mesh role: Gateway (BLE + 4\" self-display, 120KB cache)."
+    default n
+    select MAX_MESH_ENABLE
+    select SAMPLE_SUPPORT_SLE_MESH_NETWORKING
+    select SAMPLE_SUPPORT_SLE_MESH
+    help
+        BLE ingress + SLE mesh. On-board 4" EPD (400×600, epaper_4in). Mesh addr 0x0001.
+        单块板自显场景；组网请用 Gateway + EPD_NODE_4IN。
+
+config MAX_MESH_RELAY_ENABLE
+    bool
+    prompt "mesh role: Relay (forward-only, no EPD)."
+    default n
+    select MAX_MESH_ENABLE
+    select SAMPLE_SUPPORT_SLE_MESH_NETWORKING
+    select SAMPLE_SUPPORT_SLE_MESH
+
+config MAX_MESH_EPD_NODE_4IN_ENABLE
+    bool
+    prompt "mesh role: EPD Receiver — 4\" 400×600."
+    default n
+    select MAX_MESH_ENABLE
+    select SAMPLE_SUPPORT_SLE_MESH_NETWORKING
+    select SAMPLE_SUPPORT_SLE_MESH
+    help
+        Receiver with Waveshare 4in0e (400×600 six-color e-Paper). Mesh addr 0x0003.
+
+config MAX_MESH_EPD_7IN3_ENABLE
+    bool
+    prompt "mesh role: EPD Receiver — 7.3\" 800×480."
+    default n
+    select MAX_MESH_ENABLE
+    select SAMPLE_SUPPORT_SLE_MESH_NETWORKING
+    select SAMPLE_SUPPORT_SLE_MESH
+    help
+        Receiver with Waveshare 7.3in E6 (800×480, reference epaper driver).
+
+config MAX_MESH_EPD_BUSY_PIN
+    int "EPD BUSY GPIO (ch2/epd_test: 14)"
+    depends on MAX_MESH_GATEWAY_4IN_ENABLE || MAX_MESH_EPD_NODE_4IN_ENABLE || MAX_MESH_EPD_7IN3_ENABLE
+    default 14
+
+config MAX_MESH_EPD_DIN_PIN
+    int "EPD MOSI GPIO"
+    depends on MAX_MESH_GATEWAY_4IN_ENABLE || MAX_MESH_EPD_NODE_4IN_ENABLE || MAX_MESH_EPD_7IN3_ENABLE
+    default 9
+
+config MAX_MESH_EPD_CLK_PIN
+    int "EPD SCK GPIO"
+    depends on MAX_MESH_GATEWAY_4IN_ENABLE || MAX_MESH_EPD_NODE_4IN_ENABLE || MAX_MESH_EPD_7IN3_ENABLE
+    default 7
+
+config MAX_MESH_EPD_CS_PIN
+    int "EPD CS GPIO"
+    depends on MAX_MESH_GATEWAY_4IN_ENABLE || MAX_MESH_EPD_NODE_4IN_ENABLE || MAX_MESH_EPD_7IN3_ENABLE
+    default 10
+
+config MAX_MESH_EPD_RST_PIN
+    int "EPD RST GPIO"
+    depends on MAX_MESH_GATEWAY_4IN_ENABLE || MAX_MESH_EPD_NODE_4IN_ENABLE || MAX_MESH_EPD_7IN3_ENABLE
+    default 12
+
+config MAX_MESH_EPD_PWR_PIN
+    int "EPD PWR GPIO"
+    depends on MAX_MESH_GATEWAY_4IN_ENABLE || MAX_MESH_EPD_NODE_4IN_ENABLE || MAX_MESH_EPD_7IN3_ENABLE
+    default 6
+
+config MAX_MESH_EPD_DC_PIN
+    int "EPD DC GPIO"
+    depends on MAX_MESH_GATEWAY_4IN_ENABLE || MAX_MESH_EPD_NODE_4IN_ENABLE || MAX_MESH_EPD_7IN3_ENABLE
+    default 11
+
+endmenu
+
+osource "application/AIoTComm/max_f/max/sle_mesh_networking/Kconfig"
